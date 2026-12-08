@@ -1,6 +1,6 @@
 # TrACE 
- Plateforme de visualisation des données Air-Climat-Énergie en région Hauts-de-France 
-basé sur la solution [API Dashboard](https://github.com/geo2france/api-dashboard).
+Plateforme de visualisation des données Air-Climat-Énergie en région Hauts-de-France 
+basée sur la solution [API Dashboard](https://github.com/geo2france/api-dashboard).
 
 
 ## Mise en route
