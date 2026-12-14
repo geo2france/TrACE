@@ -10,7 +10,7 @@ export const Presentation = (_props: PageProps) => (
 			<p>Cet outil est destiné en particulier aux décideur·ses des structures publiques et privées, ainsi qu’aux chargé·es de missions des collectivités, dans le but de les accompagner dans le suivi et la mise en place de leurs actions locales. Les indicateurs sont disponibles à différentes mailles géographiques (région, département, EPCI, PCAET), et temporelles. Les visualisations graphiques simplifiées, facilitent leur compréhension et leur réutilisation.</p>
 		</div>
 		<div className="trace__aboutPartner trace__about">
-			<img src="/img/logo_atmoHDF.jpg" alt="logo AtmoHDF" loading="lazy" />
+			<img src="img/logo_atmoHDF.jpg" alt="logo AtmoHDF" loading="lazy" />
 			<div>
 				<h2>Atmo Hauts-de-France</h2>
 				<p>
@@ -38,7 +38,7 @@ export const Presentation = (_props: PageProps) => (
 			</div>
 		</div>
 		<div className="trace__aboutPartner trace__about">
-			<img src="/img/logo_obs.png" alt="Logo Observatoire énergie-climat HDF" loading="lazy" />
+			<img src="img/logo_obs.png" alt="Logo Observatoire énergie-climat HDF" loading="lazy" />
 			<div>
 				<h2>L’Observatoire énergie-climat des Hauts-de-France</h2>
 				<p>
@@ -106,22 +106,22 @@ export const Presentation = (_props: PageProps) => (
 				<p>Ce projet a été développé en 2022 avec le soutien de l’ADEME, de la Région Hauts-de-France, et de la Métropole Européenne de Lille (depuis 2023).</p>
 				<div className="trace__aboutLogos">
 					<a href="https://www.ademe.fr/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_ademe.jpg" alt="ADEME" loading="lazy" />
+						<img src="img/logo_ademe.jpg" alt="ADEME" loading="lazy" />
 					</a>
 					<a href="https://www.hautsdefrance.fr/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_regionHDF_parten.jpg" alt="Région Hauts-de-France" loading="lazy" />
+						<img src="img/logo_regionHDF_parten.jpg" alt="Région Hauts-de-France" loading="lazy" />
 					</a>
 					<a href="https://www.lillemetropole.fr/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_MEL.png" alt="Métropole Européenne de Lille" loading="lazy" />
+						<img src="img/logo_MEL.png" alt="Métropole Européenne de Lille" loading="lazy" />
 					</a>
 					<a href="https://www.atmo-hdf.fr/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_atmoHDF.jpg" alt="Atmo Hauts-de-France" loading="lazy" />
+						<img src="img/logo_atmoHDF.jpg" alt="Atmo Hauts-de-France" loading="lazy" />
 					</a>
 					<a href="https://cerdd.org/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_cerdd.png" alt="Cerdd" loading="lazy" />
+						<img src="img/logo_cerdd.png" alt="Cerdd" loading="lazy" />
 					</a>
 					<a href="https://observatoire-energieclimat-hautsdefrance.org/" target="_blank" rel="noopener noreferrer">
-						<img src="/img/logo_obs.png" alt="Observatoire énergie-climat" loading="lazy" />
+						<img src="img/logo_obs.png" alt="Observatoire énergie-climat" loading="lazy" />
 					</a>
 				</div>
 			</section>

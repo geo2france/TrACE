@@ -29,7 +29,7 @@ const App: React.FC = () => {
             title="Climat"
             icon={
         <img
-            src="/img/logo_climat_white.svg"
+            src="img/logo_climat_white.svg"
             alt=""
             style={{ width: 18, height: 18 }}
         />
@@ -42,7 +42,7 @@ const App: React.FC = () => {
             title="Énergie"
             icon={
         <img
-            src="/img/logo_energie_white.svg"
+            src="img/logo_energie_white.svg"
             alt=""
             style={{ width: 18, height: 18 }}
         />

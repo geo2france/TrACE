@@ -17,7 +17,7 @@ export const ClimatApropos = (_props: PageProps) => (
 				<p>D'autres données sur le climat ? Consultez le site de l'<a href="https://www.observatoire-energieclimat-hautsdefrance.org/" target="_blank">Observatoire énergie-climat</a>.</p>
 			</div>
 			<div>
-				<img src="/img/logo_climat.svg" alt="logo Climat" loading="lazy" />
+				<img src="img/logo_climat.svg" alt="logo Climat" loading="lazy" />
 			</div>
 		</div>
 	</section>

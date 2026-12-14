@@ -16,7 +16,7 @@ export const EnergieApropos = (_props: PageProps) => (
 				<p>D'autres données sur l'énergie ? Consultez le site de l'<a href="https://www.observatoire-energieclimat-hautsdefrance.org/" target="_blank">Observatoire énergie-climat</a>.</p>
 			</div>
 			<div>
-				<img src="/img/logo_energie.svg" alt="logo Energie" loading="lazy" />
+				<img src="img/logo_energie.svg" alt="logo Energie" loading="lazy" />
 			</div>
 		</div>
 	</section>
