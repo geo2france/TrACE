@@ -1,7 +1,7 @@
 
 import { PageProps } from "@geo2france/api-dashboard"
 import  {Transform, Dashboard, Dataset, Filter, 
-  Producer, Control, useControl, Select, ChartYearSerie, Debug, Join, 
+  Producer, Control, useControl, Select, Debug, Join, 
   ChartComparison,
   ChartEvolution,
   StatisticsCollection,
@@ -135,6 +135,7 @@ export const MaPremierePage:React.FC<PageProps> = () => (
       unit="t"
       chartType="donut"
     />
+
     <ChartComparison
       title="Nombre de déchetterie par département"
       dataset="dechetterie_nb_par_dep"
@@ -199,6 +200,8 @@ export const MaPremierePage:React.FC<PageProps> = () => (
                 evolutionSuffix="Depuis 2020"/>
             </StatisticsCollection>
             <div className="footer__page"><a href="/page_test">Hello</a></div>
+
+            
   </Dashboard>
 
   

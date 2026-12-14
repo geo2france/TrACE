@@ -8,6 +8,7 @@ import { Accueil } from './pages/page_accueil';
 import { Presentation } from './pages/page_presentation';
 import { Methodologie } from './pages/page_methodologie';
 import { ClimatApropos } from './pages/page_climat_apropos';
+import { DashboardClimatFluxCarbone } from './pages/page_climat_fluxcarbone';
 import { EnergieApropos } from './pages/page_energie_apropos';
 
 
@@ -35,7 +36,7 @@ const App: React.FC = () => {
     }
         >
             <ClimatApropos title="À propos" icon=""/>
-            <PageEmpty title="Flux de carbone" icon=""/>
+            <DashboardClimatFluxCarbone title="Flux de carbone" icon=""/>
         </PagesGroup>
         <PagesGroup
             title="Énergie"
@@ -48,7 +49,8 @@ const App: React.FC = () => {
     }
         >
             <EnergieApropos title="À propos" icon=""/>
-            <PageEmpty title="Production d'énergie renouvelable (EnR)" icon=""/>
+            <PageEmpty title="Production d'énergie renouvelable (EnR)" icon=""/>            
+            <MaPremierePage title="MaPremierePage" icon=""/>
         </PagesGroup>
         <MentionsLegales title="Mentions légales" icon="fluent:document-one-page-32-regular"/>
         <PolitiquesConf title="Politique de confidentialité" icon="fluent:document-one-page-32-regular"/>

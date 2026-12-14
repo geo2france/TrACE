@@ -379,3 +379,136 @@ main.ant-layout-content:has(.trace__customPage) {
         max-width: 150px;
     }
 }
+
+/* Filter */ 
+
+.ant-layout-header .ant-form-inline > [name="territoire"] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.ant-layout-header .ant-form-inline > [name="territoire"] > .ant-form-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.ant-layout-header .ant-form-inline > [name="territoire"] .ant-select {
+  width: 100%;
+}
+
+.trace__chiffreCles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.trace__chiffreCle {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  background: #ffffff;
+  color: var(--ant-color-text-heading);
+}
+
+.trace__chiffreCleHeader {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    /* color: var(--ant-color-primary); */
+}
+
+.trace__chiffreCleHeader button {color: var(--ant-color-primary);}
+
+.trace__chiffreCleTitre {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color:var(--ant-color-primary);
+  line-height: 1;
+}
+
+.trace__chiffreCleValeur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color:var(--ant-color-primary);
+}
+
+.trace__chiffreCleUnite,
+.trace__chiffreClePeriode {
+  font-size: 0.85rem;
+  opacity: .8;
+}
+
+.ant-card:has(.trace__chiffreCles) {
+  background-color: #ffffff00 !important;
+  border:none!important;
+}
+
+.ant-card:has(.trace__dashboardTitle) {
+  background-color: #ffffff00 !important;
+  border:none!important;
+}
+
+.ant-col:has(.trace__dashboardTitle) {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.trace__dashboardTitle h1 {
+    margin: 0.2em 0;
+    color: var(--ant-color-primary);
+}
+
+/* Map */
+
+.trace__popupMap {
+    font-family: var(--ant-font-family);
+}
+
+.trace__popupMapTerritory {
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--ant-color-primary);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.trace__popupMapKey {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.trace__graphFluxCarbone .echarts-for-react {
+  height: 450px !important;
+}
+
+.trace__popupMapBtn {
+    background-color: var(--ant-color-primary);
+    border: none;
+    padding: 8px 10px;
+    color: #fff;
+    font-family: var(--ant-font-family);
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.trace__popupMapBtn:hover {
+    background-color: color-mix(in srgb, var(--ant-color-primary) 70%, black);
+    cursor: pointer;
+}
+
+
+.ant-layout-content .echarts-for-react{
+    height: 490px!important;
+}
