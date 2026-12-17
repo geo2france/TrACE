@@ -3,6 +3,8 @@ import { PageProps } from "@geo2france/api-dashboard";
 import { Button, Popover } from "antd";
 import { InfoCircleOutlined } from "@ant-design/icons";
 
+import type { ComponentProps } from "react";
+
 import {
   Transform,
   Dashboard,
@@ -18,10 +20,92 @@ import {
   ChartComparison,
   Palette,
   Map,
+  usePalette,
+  usePaletteLabels
 } from "@geo2france/api-dashboard/dsl";
 
 import { useSearchParams } from "react-router-dom";
 import "maplibre-gl/dist/maplibre-gl.css";
+
+type Props = ComponentProps<typeof ChartComparison>;
+
+export const ChartComparisonVertical = (props: Props) => {
+    const dataset = useDataset(props.dataset);
+    const data = dataset?.data ?? [];
+
+    // Agrégation des valeurs par catégorie
+    const grouped = new globalThis.Map<string, number>();
+
+    data.forEach(row => {
+        const name = String(row[props.nameKey]);
+        const value = Number(row[props.valueKey]);
+
+        if (!Number.isFinite(value)) return;
+
+        grouped.set(name, (grouped.get(name) ?? 0) + value);
+    });
+
+    const colors = usePalette({
+        nColors: Math.max(1, grouped.size)
+    });
+
+    const colorsLabels = usePaletteLabels();
+
+    const chartData = Array.from(grouped.entries()).map(
+        ([name, value], index) => ({
+            value: [name, value],
+            itemStyle: {
+                color: props.singleColor
+                    ? colors?.[0]
+                    : colorsLabels.find(c => c.label === name)?.color
+                        ?? colors?.[index]
+            }
+        })
+    );
+
+return (
+    <ChartComparison
+        {...props}
+        chartType="bar"
+        option={{
+            ...props.option,
+            legend: {
+                show: true,
+                type: "scroll",
+                bottom: 0
+            },
+            grid: {
+                bottom: 70,
+                containLabel: true
+            },
+            xAxis: {
+                type: "category",
+                name: "",
+                data: chartData.map(item => String(item.value[0])),
+                axisLabel: {
+                    show: false,
+                    formatter: "{value}"
+                }
+            },
+            yAxis: {
+                type: "value",
+                name: props.unit
+            },
+            series: chartData.map(item => ({
+                name: String(item.value[0]),
+                type: "bar",
+                stack: "categories",
+                data: [item],
+                itemStyle: item.itemStyle,
+                encode: { x: 0, y: 1 },
+                label: {
+                    show: false
+                }
+            }))
+        }}
+    />
+);
+};
 
 type ChiffreCleTraceProps = {
   titre: string;
@@ -279,6 +363,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       </Dataset>
 
       <Control>
+        
         <Select
           name="annee"
           label="Année"
@@ -339,7 +424,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
                   {" "}
                   {flux == null
                     ? "—"
-                    : `${formatChiffreCleTrace.format(flux)} kg CO₂e`}
+                    : `${formatChiffreCleTrace.format(flux)} t éqCO₂`}
                 </div>
                 Flux de carbone en {annee}
               </div>
@@ -355,7 +440,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
         }}
       />
 
-      <ChartComparison
+      <ChartComparisonVertical
         chartType="bar"
         title={`Flux de carbone par occupation du sol en ${annee}`}
         dataset="cerdd_flux_carbone"
@@ -363,7 +448,8 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
         nameKey="occupation_sol_finale"
         singleColor={false}
         unit="t eqCO2/an"
-        valueKey="flux_carbone_en_tco2e"
+        valueKey="flux_carbone_en_tco2e"        
+        
       />
 
       <div className="trace__chiffreCles">

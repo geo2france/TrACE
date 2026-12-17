@@ -23,7 +23,7 @@ export const Accueil = (_props: PageProps) => (
               <li>Comparer vos résultats aux objectifs régionaux et nationaux</li>
               <li>Simuler l'impact de vos actions</li>
           </ul>
-          <a href="/a-propos" className="trace__btn-more">
+          <a href="#/qui-sommes-nous" className="trace__btn-more">
             En savoir plus
             <svg
                 className="trace__btn-arrow"

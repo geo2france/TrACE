@@ -41,7 +41,7 @@ export const config: DashboardConfig = {
       height: 50,
     },
     {
-      logo: 'img/logo_atmoHDF.jpg',
+      logo: 'img/logo_atmoHDF.png',
       name: 'Cerdd',
       url: 'https://www.atmo-hdf.fr/',
       height: 50,

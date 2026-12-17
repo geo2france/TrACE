@@ -52,8 +52,8 @@ const App: React.FC = () => {
             <PageEmpty title="Production d'énergie renouvelable (EnR)" icon=""/>            
             <MaPremierePage title="MaPremierePage" icon=""/>
         </PagesGroup>
-        <MentionsLegales title="Mentions légales" icon="fluent:document-one-page-32-regular"/>
-        <PolitiquesConf title="Politique de confidentialité" icon="fluent:document-one-page-32-regular"/>
+        <MentionsLegales hidden title="Mentions légales" icon="fluent:document-one-page-32-regular"/>
+        <PolitiquesConf hidden title="Politique de confidentialité" icon="fluent:document-one-page-32-regular"/>
     </DashboardApp>
   )
 };

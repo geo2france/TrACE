@@ -9,67 +9,69 @@ export const Presentation = (_props: PageProps) => (
 			<p className="trace__lead">La plateforme TrACE - Trajectoires Air-Climat-Énergie - est pilotée par Atmo Hauts-de-France et le Cerdd, via l'Observatoire régional énergie-climat. Fruit d’un partenariat fort et de longue date, ce site met à disposition de tous des tableaux de bord présentant les données liées aux thématiques Air-Climat-Énergie.</p>
 			<p>Cet outil est destiné en particulier aux décideur·ses des structures publiques et privées, ainsi qu’aux chargé·es de missions des collectivités, dans le but de les accompagner dans le suivi et la mise en place de leurs actions locales. Les indicateurs sont disponibles à différentes mailles géographiques (région, département, EPCI, PCAET), et temporelles. Les visualisations graphiques simplifiées, facilitent leur compréhension et leur réutilisation.</p>
 		</div>
-		<div className="trace__aboutPartner trace__about">
-			<img src="img/logo_atmoHDF.jpg" alt="logo AtmoHDF" loading="lazy" />
-			<div>
-				<h2>Atmo Hauts-de-France</h2>
-				<p>
-					<a href="https://www.atmo-hdf.fr/" target="_blank">Atmo Hauts-de-France</a>, l’Observatoire de l’Air, surveille, informe, accompagne sur la qualité de l’air. Il s’appuie sur une expertise de plus de 45 ans pour répondre aux enjeux majeurs tels que la santé, le climat, l’aménagement du territoire, les transports, etc.
-				</p>
-				<h3>Les missions d'Atmo Hauts-de-France</h3>
-				<ul>
-					<li>
-						<strong>Surveiller en temps réel</strong> l'air que nous respirons
-					</li>
-					<li>
-						<strong>Informer</strong> au quotidien et alerter en cas de pollution atmosphérique
-					</li>
-					<li>
-						<strong>Accompagner nos partenaires</strong> dans leurs projets Air, en lien avec les thématiques Santé, Climat et énergie
-					</li>
-					<li>
-						<strong>Innover et anticiper</strong>, avec l'appui du <a href="https://www.atmo-hdf.fr/labaireka" target="_blank">Lab'Aireka</a>
-					</li>
-				</ul>
-				<h3>La référence de la qualité de l'air en Hauts-de-France</h3>
-				<p>Atmo Hauts-de-France s’appuie sur des partenariats régionaux, nationaux et internationaux (Ademe, Région, ARS, services de l’État, collectivités, associations, industriels, fédération Atmo France, homologues étrangers et experts…) pour piloter ses projets et s’affirmer comme la référence incontournable de la qualité de l’air en Hauts-de-France.</p>
-				<p>Agréé par le Ministère en charge de l’Écologie et organisé sur les principes de collégialité et d’impartialité, Atmo Hauts-de-France développe son programme régional de l’air 2023-2025, en lien avec les thématiques Santé, Climat et Énergie.</p>
-				<p>L’Observatoire mène et s’implique dans de nombreuses études permettant de sensibiliser la population et d’améliorer les connaissances autour de la qualité de l’air au sein de différents environnements, en extérieur comme en intérieur.</p>
+		<div className="trace__aboutPartners">
+			<div className="trace__aboutPartner trace__about">
+				<img src="img/logo_atmoHDF.png" alt="logo AtmoHDF" loading="lazy" />
+				<div>
+					<h2>Atmo Hauts-de-France</h2>
+					<p>
+						<a href="https://www.atmo-hdf.fr/" target="_blank">Atmo Hauts-de-France</a>, l’Observatoire de l’Air, surveille, informe, accompagne sur la qualité de l’air. Il s’appuie sur une expertise de plus de 45 ans pour répondre aux enjeux majeurs tels que la santé, le climat, l’aménagement du territoire, les transports, etc.
+					</p>
+					<h3>Les missions d'Atmo Hauts-de-France</h3>
+					<ul>
+						<li>
+							<strong>Surveiller en temps réel</strong> l'air que nous respirons
+						</li>
+						<li>
+							<strong>Informer</strong> au quotidien et alerter en cas de pollution atmosphérique
+						</li>
+						<li>
+							<strong>Accompagner nos partenaires</strong> dans leurs projets Air, en lien avec les thématiques Santé, Climat et énergie
+						</li>
+						<li>
+							<strong>Innover et anticiper</strong>, avec l'appui du <a href="https://www.atmo-hdf.fr/labaireka" target="_blank">Lab'Aireka</a>
+						</li>
+					</ul>
+					<h3>La référence de la qualité de l'air en Hauts-de-France</h3>
+					<p>Atmo Hauts-de-France s’appuie sur des partenariats régionaux, nationaux et internationaux (Ademe, Région, ARS, services de l’État, collectivités, associations, industriels, fédération Atmo France, homologues étrangers et experts…) pour piloter ses projets et s’affirmer comme la référence incontournable de la qualité de l’air en Hauts-de-France.</p>
+					<p>Agréé par le Ministère en charge de l’Écologie et organisé sur les principes de collégialité et d’impartialité, Atmo Hauts-de-France développe son programme régional de l’air 2023-2025, en lien avec les thématiques Santé, Climat et Énergie.</p>
+					<p>L’Observatoire mène et s’implique dans de nombreuses études permettant de sensibiliser la population et d’améliorer les connaissances autour de la qualité de l’air au sein de différents environnements, en extérieur comme en intérieur.</p>
+				</div>
 			</div>
-		</div>
-		<div className="trace__aboutPartner trace__about">
-			<img src="img/logo_obs.png" alt="Logo Observatoire énergie-climat HDF" loading="lazy" />
-			<div>
-				<h2>L’Observatoire énergie-climat des Hauts-de-France</h2>
-				<p>
-					<strong>
-						<a href="https://www.observatoire-energieclimat-hautsdefrance.org/" target="_blank" rel="noopener noreferrer">L’Observatoire énergie-climat (Orec) des Hauts-de-France</a>, créé en 2012, est porté par le <a href="https://www.cerdd.org/" target="_blank" rel="noopener noreferrer">Centre ressource de développement durable (Cerdd)</a>. C’est un dispositif d’observation piloté par l’État, la Région Hauts-de-France, l’ADEME ainsi que les Conseils départementaux du Nord et du Pas-de-Calais. </strong>
-				</p>
-				<p>Conçu pour le bénéfice de toutes et de tous, l’Observatoire énergie-climat est un outil permettant de dresser les contours du changement climatique dans les Hauts-de-France, à travers son état et ses pressions. Il s’attache à rassembler, croiser, échanger autour de données produites par tout un écosystème d’acteurs·rices. Il diffuse, relaie et, dans certains cas, produit des jeux de données et indicateurs de référence sur les domaines de l’énergie et du climat, accessibles librement et comparables avec les autres régions.</p>
-				<p>Véritable outil d’aide à la décision, il apporte à travers différents supports pédagogiques, un éclairage sur les enjeux régionaux à ses publics cibles que sont les élu·es, les technicien·es, les décideur·ses du monde économique ainsi que les acteurs relais.</p>
-				<p>Au-delà des indicateurs présents sur TrACE, retrouvez sur le site de l’Orec des éléments d’analyses, d’interprétations et de contextualisation des données de consommation d’énergie, de production d’énergies renouvelables et de récupération, d’émissions directes de GES, de stocks et flux de carbone dans les sols et la biomasse, des réseaux de chaleur ainsi que des données complémentaires qui attestent de l’état du changement climatique (paramètres météorologiques, risques météo-sensibles…).</p>
-				<h3>Le Cerdd en quelques mots</h3>
-				<p>Depuis 2001, le Cerdd outille et accompagne les acteurs de la région vers de nouveaux modèles de société.</p>
-				<p>L’observation est au cœur de sa mission tout comme l’accompagnement et la production de ressources. Son action se décline dans différents domaines :</p>
-				<ul>
-					<li>
-						<strong>Alimentation durable</strong>
-					</li>
-					<li>
-						<strong>Développement durable et management des transitions</strong>
-					</li>
-					<li>
-						<strong>Changement climatique</strong>
-					</li>
-					<li>
-						<strong>Déchets-matières</strong>
-					</li>
-					<li>
-						<strong>Nouveaux modèles économiques</strong>
-					</li>
-				</ul>
-				<p>Le Cerdd porte également depuis 2022 <a href="https://odema-hautsdefrance.org/" target="_blank" rel="noopener noreferrer">l’Observatoire déchets-matières</a> des Hauts-de-France. </p>
-				<p>Par ailleurs, le Cerdd est un groupement d’intérêt public, statut qui lui confère d’une part, une position privilégiée d’interface entre les instances de l’État, de la Région Hauts-de-France et des territoires et d’autre part, l’ancrage de son action d’intérêt général.</p>
+			<div className="trace__aboutPartner trace__about">
+				<img src="img/logo_obs.png" alt="Logo Observatoire énergie-climat HDF" loading="lazy" />
+				<div>
+					<h2>L’Observatoire énergie-climat des Hauts-de-France</h2>
+					<p>
+						<strong>
+							<a href="https://www.observatoire-energieclimat-hautsdefrance.org/" target="_blank" rel="noopener noreferrer">L’Observatoire énergie-climat (Orec) des Hauts-de-France</a>, créé en 2012, est porté par le <a href="https://www.cerdd.org/" target="_blank" rel="noopener noreferrer">Centre ressource de développement durable (Cerdd)</a>. C’est un dispositif d’observation piloté par l’État, la Région Hauts-de-France, l’ADEME ainsi que les Conseils départementaux du Nord et du Pas-de-Calais. </strong>
+					</p>
+					<p>Conçu pour le bénéfice de toutes et de tous, l’Observatoire énergie-climat est un outil permettant de dresser les contours du changement climatique dans les Hauts-de-France, à travers son état et ses pressions. Il s’attache à rassembler, croiser, échanger autour de données produites par tout un écosystème d’acteurs·rices. Il diffuse, relaie et, dans certains cas, produit des jeux de données et indicateurs de référence sur les domaines de l’énergie et du climat, accessibles librement et comparables avec les autres régions.</p>
+					<p>Véritable outil d’aide à la décision, il apporte à travers différents supports pédagogiques, un éclairage sur les enjeux régionaux à ses publics cibles que sont les élu·es, les technicien·es, les décideur·ses du monde économique ainsi que les acteurs relais.</p>
+					<p>Au-delà des indicateurs présents sur TrACE, retrouvez sur le site de l’Orec des éléments d’analyses, d’interprétations et de contextualisation des données de consommation d’énergie, de production d’énergies renouvelables et de récupération, d’émissions directes de GES, de stocks et flux de carbone dans les sols et la biomasse, des réseaux de chaleur ainsi que des données complémentaires qui attestent de l’état du changement climatique (paramètres météorologiques, risques météo-sensibles…).</p>
+					<h3>Le Cerdd en quelques mots</h3>
+					<p>Depuis 2001, le Cerdd outille et accompagne les acteurs de la région vers de nouveaux modèles de société.</p>
+					<p>L’observation est au cœur de sa mission tout comme l’accompagnement et la production de ressources. Son action se décline dans différents domaines :</p>
+					<ul>
+						<li>
+							<strong>Alimentation durable</strong>
+						</li>
+						<li>
+							<strong>Développement durable et management des transitions</strong>
+						</li>
+						<li>
+							<strong>Changement climatique</strong>
+						</li>
+						<li>
+							<strong>Déchets-matières</strong>
+						</li>
+						<li>
+							<strong>Nouveaux modèles économiques</strong>
+						</li>
+					</ul>
+					<p>Le Cerdd porte également depuis 2022 <a href="https://odema-hautsdefrance.org/" target="_blank" rel="noopener noreferrer">l’Observatoire déchets-matières</a> des Hauts-de-France. </p>
+					<p>Par ailleurs, le Cerdd est un groupement d’intérêt public, statut qui lui confère d’une part, une position privilégiée d’interface entre les instances de l’État, de la Région Hauts-de-France et des territoires et d’autre part, l’ancrage de son action d’intérêt général.</p>
+				</div>
 			</div>
 		</div>
 		<section className="trace__aboutSection trace__about">
@@ -115,7 +117,7 @@ export const Presentation = (_props: PageProps) => (
 						<img src="img/logo_MEL.png" alt="Métropole Européenne de Lille" loading="lazy" />
 					</a>
 					<a href="https://www.atmo-hdf.fr/" target="_blank" rel="noopener noreferrer">
-						<img src="img/logo_atmoHDF.jpg" alt="Atmo Hauts-de-France" loading="lazy" />
+						<img src="img/logo_atmoHDF.png" alt="Atmo Hauts-de-France" loading="lazy" />
 					</a>
 					<a href="https://cerdd.org/" target="_blank" rel="noopener noreferrer">
 						<img src="img/logo_cerdd.png" alt="Cerdd" loading="lazy" />
