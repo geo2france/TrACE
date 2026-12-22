@@ -25,6 +25,12 @@ import {
 import { useSearchParams } from "react-router-dom";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+const FILTRES_PAR_DEFAUT = {
+  annee: "2018",
+  echelle: "Région",
+  territoire: "tous",
+};
+
 type Props = ComponentProps<typeof ChartComparison>;
 
 export const ChartComparisonVertical = (props: Props) => {
@@ -166,11 +172,10 @@ const ChiffreCleTrace = ({
 };
 
 export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
-  const annee = useControl("annee") ?? "2018";
-  const echelle = useControl("echelle") ?? "Région";
-
-  const TOUS_LES_TERRITOIRES = "tous";
-  const territoire = useControl("territoire") ?? TOUS_LES_TERRITOIRES;
+  const annee = useControl("annee") ?? FILTRES_PAR_DEFAUT.annee;
+  const echelle = useControl("echelle") ?? FILTRES_PAR_DEFAUT.echelle;
+  const territoire = useControl("territoire") ?? FILTRES_PAR_DEFAUT.territoire;
+  
   const lignesTerritoires = useDataset("cerdd_territoires")?.data ?? [];
 
   const territoiresParCode = new globalThis.Map<string, string>();
@@ -185,7 +190,10 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
   }
 
   const optionsTerritoires = [
-    { label: "Tous les territoires", value: TOUS_LES_TERRITOIRES },
+    {
+      label: "Tous les territoires",
+      value: FILTRES_PAR_DEFAUT.territoire
+    },
     ...Array.from(territoiresParCode, ([value, label]) => ({ value, label })),
   ];
 
@@ -204,22 +212,22 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
   const reinitialiserFiltres = () => {
     const suivants = new URLSearchParams(params);
 
-    suivants.set("annee", "2018");
-    suivants.set("echelle", "Région");
-    suivants.set("territoire", TOUS_LES_TERRITOIRES);
+    suivants.set("annee", FILTRES_PAR_DEFAUT.annee);
+    suivants.set("echelle", FILTRES_PAR_DEFAUT.echelle);
+    suivants.set("territoire", FILTRES_PAR_DEFAUT.territoire);
 
     setParams(suivants);
   };
 
   const changerFiltre = (nom: "annee" | "echelle", valeur: string) => {
-    const valeurParDefaut = nom === "annee" ? "2018" : "Région";
+    const valeurParDefaut = FILTRES_PAR_DEFAUT[nom];
     const valeurActuelle = params.get(nom) ?? valeurParDefaut;
 
     if (valeur === valeurActuelle) return;
 
     const suivants = new URLSearchParams(params);
     suivants.set(nom, valeur);
-    suivants.set("territoire", TOUS_LES_TERRITOIRES);
+    suivants.set("territoire", FILTRES_PAR_DEFAUT.territoire);
     setParams(suivants);
   };
 
@@ -282,7 +290,8 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       >
         <Filter field="annee">{annee}</Filter>
         <Filter field="type_territoire">{echelle}</Filter>
-        {territoire !== TOUS_LES_TERRITOIRES && (
+
+        {territoire !== FILTRES_PAR_DEFAUT.territoire && (
           <Filter field="code_territoire">{territoire}</Filter>
         )}
         <Producer url="https://observatoire-energieclimat-hautsdefrance.org/donnees/telecharger-donnees-de-reference">
@@ -301,7 +310,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       >
         <Filter field="annee">{annee}</Filter>
         <Filter field="type_territoire">{echelle}</Filter>
-        {territoire !== TOUS_LES_TERRITOIRES && (
+        {territoire !== FILTRES_PAR_DEFAUT.territoire && (
           <Filter field="code_territoire">{territoire}</Filter>
         )}
         <Producer url="https://observatoire-energieclimat-hautsdefrance.org/donnees/telecharger-donnees-de-reference">
@@ -317,7 +326,8 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       >
         <Filter field="annee">{annee}</Filter>
         <Filter field="type_territoire">{echelle}</Filter>
-        {territoire !== TOUS_LES_TERRITOIRES && (
+
+        {territoire !== FILTRES_PAR_DEFAUT.territoire && (
           <Filter field="code_territoire">{territoire}</Filter>
         )}
 
@@ -392,7 +402,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
           name="territoire"
           label="Territoire"
           options={optionsTerritoires}
-          initial_value={TOUS_LES_TERRITOIRES}
+          initial_value={FILTRES_PAR_DEFAUT.territoire}
         />
         <Button htmlType="button" onClick={reinitialiserFiltres}>
           Réinitialiser
