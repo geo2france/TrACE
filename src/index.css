@@ -411,6 +411,10 @@ main.ant-layout-content:has(.trace__customPage) {
     min-width: 200px;
 }
 
+.ant-layout-header [name="sous_filiere"] .ant-select {
+    min-width: 280px;
+}
+
 
 .trace__chiffreCles {
   display: grid;
