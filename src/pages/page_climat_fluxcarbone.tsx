@@ -1,10 +1,8 @@
 import { PageProps } from "@geo2france/api-dashboard";
-
+import { SubFooter } from "../components_trace/SubFooter";
 import { Button, Popover } from "antd";
 import { InfoCircleOutlined } from "@ant-design/icons";
-
 import type { ComponentProps } from "react";
-
 import {
   Transform,
   Dashboard,
@@ -251,7 +249,7 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       : null;
 
   return (
-    <Dashboard name="Flux Carbone">
+    <Dashboard name="TrACE - Flux Carbone">
       <Debug />
 
       <Palette
@@ -467,7 +465,8 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
           periode={`Pour l'année ${annee} par les puits de carbone naturels`}
           dataset="cerdd_orec_part_sequestree"
         />
-      </div>
+      </div>      
+    <SubFooter />
     </Dashboard>
   );
 };

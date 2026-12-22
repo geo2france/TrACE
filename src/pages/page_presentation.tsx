@@ -1,6 +1,8 @@
 
 import type { PageProps } from "@geo2france/api-dashboard";
 
+import { SubFooter } from "../components_trace/SubFooter";
+
 export const Presentation = (_props: PageProps) => (
 <div className="trace__customPage trace__customPageEdito">
 	<section className="trace__section">
@@ -73,6 +75,32 @@ export const Presentation = (_props: PageProps) => (
 					<p>Par ailleurs, le Cerdd est un groupement d’intérêt public, statut qui lui confère d’une part, une position privilégiée d’interface entre les instances de l’État, de la Région Hauts-de-France et des territoires et d’autre part, l’ancrage de son action d’intérêt général.</p>
 				</div>
 			</div>
+		</div>		
+		<div className="trace__aboutSection trace__about">
+			<h2>Géo2France</h2>
+			<p><u><a href="https://www.geo2france.fr/" target="_blank"><strong>Géo2France</strong></a></u>est la plateforme régionale de données des Hauts-de-France. Portée conjointement par l’État et la Région, avec l’appui financier de l’Union européenne, elle associe un large éventail d’acteurs du territoire autour de la stratégie régionale de la donnée. Le projet est inscrit parmi les priorités du Contrat de plan État-Région (<u><a href="https://www.geo2france.fr/portal/download-document/0c3cfe80ac1200136bc63fd72503af26" target="_blank">axe 6</a></u>) , au service d’une stratégie régionale de la donnée ouverte à tous. Son fonctionnement est régi par une convention cadre signée par le Préfet de Région et le Président du conseil régional.</p>
+<p>Son réseau partenarial réunit des collectivités locales et intercommunalités, des syndicats mixtes, des services de l’État, des observatoires, des agences d’urbanisme, des gestionnaires d’infrastructures, des établissements publics et des associations d’intérêt général. </p>
+<p>Sa mission est de recenser les données disponibles sur le territoire, de coordonner leur production, de les rendre accessibles dans le respect de la réglementation et d’animer une communauté d’acteurs autour de leurs usages.</p>
+<p>Pour cela, Géo2France met gratuitement à disposition des acteurs des Hauts-de-France une infrastructure de données mutualisée :</p>
+<ul>
+    <li>
+        <p>Un catalogue de données en ligne (le DataHub), où retrouver les données par thème, mot-clé, territoire, date ou producteur ;</p>
+    </li>
+    <li>
+        <p>Des outils de collecte collaborative de données en ligne ;</p>
+    </li>
+    <li>
+        <p>Des datavisualisations simples et rapides, accessibles depuis un navigateur internet, pour réaliser par exemple des portraits de territoires, des tableaux de bord ou des simulations ;</p>
+    </li>
+    <li>
+        <p>Des droits d’accès sécurisés, pouvant être précisés pour chaque couche de données ;</p>
+    </li>
+    <li>
+        <p>Des serveurs de stockage, de traitement et de publication des données, en téléchargement ou en flux.</p>
+    </li>
+</ul>
+<p>Un portail collaboratif complète cette infrastructure et regroupe la gestion sécurisée des accès à l’infrastructure de données et des espaces collaboratifs mis à la disposition des communautés d’utilisateurs.</p>
+
 		</div>
 		<section className="trace__aboutSection trace__about">
 			<h2>Liens utiles et sources des données</h2>
@@ -129,5 +157,6 @@ export const Presentation = (_props: PageProps) => (
 			</section>
 		</div>
 	</section>
+	<SubFooter />
 </div>
 );

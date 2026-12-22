@@ -1,6 +1,7 @@
 
 import type { PageProps } from "@geo2france/api-dashboard";
 
+import { SubFooter } from "../components_trace/SubFooter";
 
 export const ClimatApropos = (_props: PageProps) => (
   <div className="trace__customPage trace__customPageEdito">
@@ -21,5 +22,6 @@ export const ClimatApropos = (_props: PageProps) => (
 			</div>
 		</div>
 	</section>
+	<SubFooter />
 </div>
 );

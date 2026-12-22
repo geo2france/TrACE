@@ -18,6 +18,15 @@ height: calc(95vh - 110px);
 body {
     margin:0px;
 }
+
+/* Désactive l'effet flouté en bas de page */
+
+.ant-layout-footer .scroll-indicator {
+  backdrop-filter: none !important;
+  mask-image: none !important;
+  background: none !important;
+}
+
 /* Menu */
 
 aside.ant-layout-sider {
@@ -540,4 +549,58 @@ main.ant-layout-content:has(.trace__customPage) {
 .ant-menu-submenu-popup .ant-menu-item,
 .ant-menu-submenu-popup .ant-menu-item a {
     color: var(--ant-color-primary)!important;
+}
+
+/* Sub footer */
+
+.trace__customPage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 80px);
+}
+
+.trace__section{
+  flex: 1;
+}
+
+.trace__subFooter {
+  margin-top: auto;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.trace__subFooter nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.trace__subFooter a {
+  color:  var(--ant-color-primary);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.trace__subFooter a:hover,
+.trace__subFooter a:focus-visible {
+  text-decoration: underline;
+}
+
+.ant-col:has(.trace__subFooter) {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.ant-card:has(.trace__subFooter) {
+    background-color:#ffffff00;
+    border:none;
+}
+
+.ant-col:has(.trace__chiffreCles.w-100) {
+  flex: 0 0 100%;
+  max-width: 100%;
 }

@@ -3,13 +3,14 @@ import './index.css';
 import { DashboardApp, PagesGroup } from "@geo2france/api-dashboard";
 import { config } from './config'
 import { MaPremierePage } from './pages/page1';
-import { PageEmpty } from './pages/page_empty';
 import { Accueil } from './pages/page_accueil';
 import { Presentation } from './pages/page_presentation';
 import { Methodologie } from './pages/page_methodologie';
 import { ClimatApropos } from './pages/page_climat_apropos';
 import { DashboardClimatFluxCarbone } from './pages/page_climat_fluxcarbone';
 import { EnergieApropos } from './pages/page_energie_apropos';
+import { DashboardEnergieENR } from './pages/page_energie_productionenr';
+
 
 
 
@@ -49,7 +50,7 @@ const App: React.FC = () => {
     }
         >
             <EnergieApropos title="À propos" icon=""/>
-            <PageEmpty title="Production d'énergie renouvelable (EnR)" icon=""/>            
+            <DashboardEnergieENR title="Production d'énergie renouvelable (EnR)" icon=""/>         
             <MaPremierePage title="MaPremierePage" icon=""/>
         </PagesGroup>
         <MentionsLegales hidden title="Mentions légales" icon="fluent:document-one-page-32-regular"/>

@@ -1,6 +1,9 @@
 
 import type { PageProps } from "@geo2france/api-dashboard";
 
+import { SubFooter } from "../components_trace/SubFooter";
+
+
 export const Accueil = (_props: PageProps) => (
   <div className="trace__customPage trace__customPageEdito">
     <section className="trace__section">
@@ -69,6 +72,8 @@ export const Accueil = (_props: PageProps) => (
             <span className="">évolution des rejets d'ammoniac par le secteur agricole entre 2008 et 2021</span>
         </div>
     </div>
+
+    <SubFooter />
 
   </div>
 );

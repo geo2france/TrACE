@@ -1,6 +1,7 @@
 
 import type { PageProps } from "@geo2france/api-dashboard";
 
+import { SubFooter } from "../components_trace/SubFooter";
 
 export const MentionsLegales = (_props: PageProps) => (
   <div className="trace__customPage trace__customPageEdito">
@@ -86,5 +87,6 @@ export const MentionsLegales = (_props: PageProps) => (
   			<p>En aucun cas, Atmo Hauts-de-France ne pourra être tenue responsable de quelconques dommages, directs ou indirects, qui puissent résulter de l'accès à ce site web, ou de son utilisation, ou de l'accès via ce site à d'autres sites et leur utilisation, dommages incluant notamment, mais sans limitation, tout préjudice financier ou commercial, pertes d'exploitation, perte de programmes ou de données dans votre système d'information, même si Atmo Hauts-de-France a été avisé de la possibilité de survenance de tels dommages. Toute information est réputée être fournie par Atmo Hauts-de-France "en l'état". Atmo Hauts-de-France peut à tout moment revoir ces dispositions en mettant à jour cette page. En utilisant ce site web, vous acceptez d'être lié par toute révision de ces dispositions.</p>
   		</div>
   	</section>
+	<SubFooter />
   </div>
 );
