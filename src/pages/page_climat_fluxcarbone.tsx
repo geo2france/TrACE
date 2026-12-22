@@ -194,7 +194,8 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
       label: "Tous les territoires",
       value: FILTRES_PAR_DEFAUT.territoire
     },
-    ...Array.from(territoiresParCode, ([value, label]) => ({ value, label })),
+    ...Array.from(territoiresParCode, ([value, label]) => ({ value, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, "fr")),
   ];
 
   /* Gestion des filtres */
@@ -399,11 +400,11 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
           onChange={(valeur) => changerFiltre("echelle", valeur)}
         />
         <Select
-          name="territoire"
-          label="Territoire"
-          options={optionsTerritoires}
-          initial_value={FILTRES_PAR_DEFAUT.territoire}
-        />
+        name="territoire"
+        label="Territoire"
+        showSearch
+        options={optionsTerritoires}
+      />
         <Button htmlType="button" onClick={reinitialiserFiltres}>
           Réinitialiser
         </Button>

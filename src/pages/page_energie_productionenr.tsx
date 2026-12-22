@@ -23,6 +23,12 @@ import {
 import { useSearchParams } from "react-router-dom";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+const FILTRES_PAR_DEFAUT = {
+  annee: "2018",
+  echelle: "Région",
+  territoire: "tous",
+};
+
 type ChiffreCleTraceProps = {
   titre: string;
   valeur: number | null;
@@ -85,11 +91,10 @@ const ChiffreCleTrace = ({
 
 
 export const DashboardEnergieENR: React.FC<PageProps> = () => {
-  const annee = useControl("annee") ?? "2025";
-  const echelle = useControl("echelle") ?? "Région";
+  const annee = useControl("annee") ?? FILTRES_PAR_DEFAUT.annee;
+    const echelle = useControl("echelle") ?? FILTRES_PAR_DEFAUT.echelle;
+    const territoire = useControl("territoire") ?? FILTRES_PAR_DEFAUT.territoire;
 
-  const TOUS_LES_TERRITOIRES = "tous";
-  const territoire = useControl("territoire") ?? TOUS_LES_TERRITOIRES;
   const lignesTerritoires = useDataset("cerdd_territoires")?.data ?? [];
 
   const territoiresParCode = new globalThis.Map<string, string>();
@@ -104,43 +109,48 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
   }
 
   const optionsTerritoires = [
-    { label: "Tous les territoires", value: TOUS_LES_TERRITOIRES },
-    ...Array.from(territoiresParCode, ([value, label]) => ({ value, label })),
+    {
+      label: "Tous les territoires",
+      value: FILTRES_PAR_DEFAUT.territoire
+    },
+    ...Array.from(territoiresParCode, ([value, label]) => ({ value, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, "fr")),
   ];
 
   /* Gestion des filtres */
-
-  const [params, setParams] = useSearchParams();
-
-  const selectionnerTerritoire = (code: unknown) => {
-    if (code == null || code === "") return;
-
-    const suivants = new URLSearchParams(params);
-    suivants.set("territoire", String(code));
-    setParams(suivants);
-  };
-
-  const reinitialiserFiltres = () => {
-    const suivants = new URLSearchParams(params);
-
-    suivants.set("annee", "2018");
-    suivants.set("echelle", "Région");
-    suivants.set("territoire", TOUS_LES_TERRITOIRES);
-
-    setParams(suivants);
-  };
-
-  const changerFiltre = (nom: "annee" | "echelle", valeur: string) => {
-    const valeurParDefaut = nom === "annee" ? "2018" : "Région";
-    const valeurActuelle = params.get(nom) ?? valeurParDefaut;
-
-    if (valeur === valeurActuelle) return;
-
-    const suivants = new URLSearchParams(params);
-    suivants.set(nom, valeur);
-    suivants.set("territoire", TOUS_LES_TERRITOIRES);
-    setParams(suivants);
-  };  
+  
+    const [params, setParams] = useSearchParams();
+  
+    const selectionnerTerritoire = (code: unknown) => {
+      if (code == null || code === "") return;
+  
+      const suivants = new URLSearchParams(params);
+      suivants.set("territoire", String(code));
+      setParams(suivants);
+    };
+  
+    const reinitialiserFiltres = () => {
+      const suivants = new URLSearchParams(params);
+  
+      suivants.set("annee", FILTRES_PAR_DEFAUT.annee);
+      suivants.set("echelle", FILTRES_PAR_DEFAUT.echelle);
+      suivants.set("territoire", FILTRES_PAR_DEFAUT.territoire);
+  
+      setParams(suivants);
+    };
+  
+    const changerFiltre = (nom: "annee" | "echelle", valeur: string) => {
+      const valeurParDefaut = FILTRES_PAR_DEFAUT[nom];
+      const valeurActuelle = params.get(nom) ?? valeurParDefaut;
+  
+      if (valeur === valeurActuelle) return;
+  
+      const suivants = new URLSearchParams(params);
+      suivants.set(nom, valeur);
+      suivants.set("territoire", FILTRES_PAR_DEFAUT.territoire);
+      setParams(suivants);
+    };
+  
 
   const couleursENR: Record<string, string> = {
     "Éolien": "#212166",
@@ -200,7 +210,7 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
       >
         <Filter field="annee">{annee}</Filter>
         <Filter field="type_territoire">{echelle}</Filter>
-        {territoire !== TOUS_LES_TERRITOIRES && (
+        {territoire !== FILTRES_PAR_DEFAUT.territoire && (
           <Filter field="code_territoire">{territoire}</Filter>
         )}
 
@@ -228,8 +238,7 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
           resource="cerdd:Cerdd_orec_enr_bilan_epci_pnr_departement_region"
         >
           <Filter field="type_territoire">{echelle}</Filter>
-
-          {territoire !== TOUS_LES_TERRITOIRES && (
+          {territoire !== FILTRES_PAR_DEFAUT.territoire && (
             <Filter field="code_territoire">{territoire}</Filter>
           )}
 
@@ -257,11 +266,11 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
         srsname: "EPSG:4326",
       }}
     >
-      <Filter field="annee">2018</Filter>
-      <Filter field="type_territoire">{echelle}</Filter>
-      {territoire !== TOUS_LES_TERRITOIRES && (
-        <Filter field="code_territoire">{territoire}</Filter>
-      )}
+        <Filter field="annee">2018</Filter>
+        <Filter field="type_territoire">{echelle}</Filter>
+        {territoire !== FILTRES_PAR_DEFAUT.territoire && (
+          <Filter field="code_territoire">{territoire}</Filter>
+        )}
 
       <Transform>{`
         SELECT DISTINCT
@@ -279,7 +288,7 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
     >
       <Filter field="annee">{annee}</Filter>
       <Filter field="type_territoire">{echelle}</Filter>
-      {territoire !== TOUS_LES_TERRITOIRES && (
+      {territoire !== FILTRES_PAR_DEFAUT.territoire && (
         <Filter field="code_territoire">{territoire}</Filter>
       )}
       <Transform>{`
@@ -360,7 +369,8 @@ export const DashboardEnergieENR: React.FC<PageProps> = () => {
           name="territoire"
           label="Territoire"
           options={optionsTerritoires}
-          initial_value={TOUS_LES_TERRITOIRES}
+          showSearch
+          initial_value={FILTRES_PAR_DEFAUT.territoire}
         />
         <Button htmlType="button" onClick={reinitialiserFiltres}>
           Réinitialiser
