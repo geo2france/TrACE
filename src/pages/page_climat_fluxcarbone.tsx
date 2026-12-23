@@ -396,6 +396,10 @@ export const DashboardClimatFluxCarbone: React.FC<PageProps> = () => {
               label: "EPCI",
               value: "EPCI",
             },
+            {
+              label: "SCOT",
+              value: "SCOT",
+            },
           ]}
           onChange={(valeur) => changerFiltre("echelle", valeur)}
         />
